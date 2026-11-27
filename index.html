@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Meridian — independent journalism, context and ideas.">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>The Meridian — Journalism, with perspective</title>
+  <link rel="icon" type="image/png" href="Meridian.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="topline">
+    <span>MATA KULIAH JURNALISME PEMBERDAYAAN 3A</span>
+    <span id="today-date"></span>
+  </div>
+
+  <!-- TradingView Live Ticker (Fixed opening tag attributes) -->
+  <div class="tv-ticker-bar">
+    <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-ticker-tape.js"></script>
+    <tv-ticker-tape
+      id="tv-ticker"
+      symbols="IDX:COMPOSITE,INDEX:NKY,HSI:HSI,SSE:000001,FOREXCOM:SPXUSD,FX_IDC:USDIDR,CMCMARKETS:GOLD"
+      theme="light"
+      transparent
+      hide-logo
+    ></tv-ticker-tape>
+  </div>
+
+  <header class="site-header">
+      <div class="edition-bar" aria-label="Language editions">
+        <a href="#" class="active" lang="en">ENGLISH</a>
+        <a href="#" lang="ar" dir="rtl">العربية</a>
+        <a href="#" lang="zh">中文</a>
+        <a href="#" lang="es">ESPAÑOL</a>
+        <a href="#" lang="ru">РУССКИЙ</a>
+      </div>
+    <div class="masthead">
+      <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <a class="brand" href="index.html" data-home aria-label="The Meridian homepage">THE <span>MERIDIAN</span></a>
+        <div class="masthead-greeting">
+          <h1>Good Morning Indonesia!</h1>
+          <h2>Subscribe now for only Rp10.000/Month!</h2>
+        </div>
+      <div class="masthead-actions">
+        <button class="text-button" id="bookmarks-open">Saved <span class="saved-count" id="saved-count">0</span></button>
+        <button class="icon-button" id="theme-toggle" aria-label="Toggle reading theme" title="Toggle theme">◐</button>
+        <button class="icon-button search-toggle" id="search-toggle" aria-label="Open search" title="Search">⌕</button>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="National.html">National</a>
+      <a href="World.html">World</a>
+      <a href="Politics.html">Politics</a>
+      <a href="Economy.html">Economy</a>
+      <a href="Society.html">Society</a>
+      <a href="Education.html">Education</a>
+      <a href="Technology.html">Technology</a>
+      <a href="Environment.html">Environment</a>
+      <a href="Culture.html">Culture</a>
+      <a href="Opinion.html">Opinion</a>
+    </nav>
+
+    <form class="search-panel" id="search-form" role="search">
+      <label class="sr-only" for="search-input">Search stories</label>
+      <input id="search-input" type="search" placeholder="Search stories, topics and writers…" autocomplete="off">
+      <button type="submit">Search</button>
+      <button type="button" class="close-search" id="search-close" aria-label="Close search">×</button>
+    </form>
+  </header>
+
+  <!-- Stage Wrapper: Holds Left Ad, Main Content, and Right Ad Below Header -->
+  <div class="content-stage">
+    <aside class="side-ad side-ad-left" aria-label="Left Advertisement">
+      <div class="ad-slot">
+        <span class="ad-label">ADVERTISEMENT</span>
+        <a href="#" target="_blank" rel="noopener">
+          <img src="Ads 1.jpeg" alt="Left Ad" />
+        </a>
+      </div>
+    </aside>
+
+    <main id="app">
+      <section class="breaking-strip" aria-label="Latest update">
+        <strong> </strong>
+        <p> </p>
+        <p id="jump-latest"> <span> </span></p>
+      </section>
+
+      <section class="lead-layout" id="lead-layout">
+        <div class="lead-main-column">
+          <div class="lead-top-strip">
+            <span class="lead-top-label">Today's Paper | <strong>Free to Read</strong></span>
+          </div>
+          <article class="lead-story" id="lead-story"></article>
+        </div>
+        <div class="lead-side" id="lead-side"></div>
+      </section>
+
+      <!-- Horizontal Banner Ad Below Lead Section -->
+      <div class="horizontal-ad-wrap" aria-label="Advertisement">
+        <span class="ad-label">ADVERTISEMENT</span>
+        <div class="horizontal-ad-slot">
+      <!-- Replace src with your banner image or ad script -->
+          <img src="Spotify K-Pop Listening Party Banner 1.png" alt="Advertisement">
+        </div>
+      </div>
+
+
+      <section class="section-block" id="latest-section">
+        <div class="section-heading">
+          <div><span class="eyebrow">ACROSS THE NEWSROOM</span><h2 id="feed-title">The latest</h2></div>
+          <span class="section-note" id="feed-count"></span>
+        </div>
+        <div class="news-grid" id="news-grid"></div>
+        <button class="load-more" id="load-more">Load more stories <span>↓</span></button>
+      </section>
+
+      <section class="opinion-band" id="opinion-band">
+        <div class="opinion-intro">
+          <span class="eyebrow">THE CONVERSATION</span>
+          <h2>Ideas worth<br>considering.</h2>
+          <p>Arguments, perspectives and informed debate from a range of voices.</p>
+          <a href="#" data-category="Opinion">Explore opinion →</a>
+        </div>
+        <div class="opinion-list" id="opinion-list"></div>
+      </section>
+
+      <section class="newsletter">
+        <div>
+          <span class="eyebrow">THE MERIDIAN BRIEFING</span>
+          <h2>A clearer view of the day.</h2>
+          <p>A concise reading list for curious minds. No noise, just perspective.</p>
+        </div>
+        <form id="newsletter-form">
+          <label class="sr-only" for="email-input">Email address</label>
+          <input id="email-input" type="email" placeholder="Your email address" required>
+          <button type="submit">Sign me up <span>→</span></button>
+          <small>Demo interaction — no email will be sent.</small>
+        </form>
+        <div class="subscribe-notice" id="subscribe-notice" role="status" aria-live="polite">Thank you for subscribing to Meridian</div>
+      </section>
+    </main>
+
+    <aside class="side-ad side-ad-right" aria-label="Right Advertisement">
+      <div class="ad-slot">
+        <span class="ad-label">ADVERTISEMENT</span>
+        <a href="#" target="_blank" rel="noopener">
+          <img src="Ads 2.jpeg" alt="Right Ad" />
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><a class="brand" href="index.html" data-home>THE <span>MERIDIAN</span></a><p>Journalism, with perspective.</p></div>
+    <div class="footer-links">
+      <div>
+        <b>The Meridian</b>
+        <a href="index.html" data-category="National">Subscriptions</a>
+        <a href="World.html" data-category="World">Terms and Service</a>
+        <a href="Society.html" data-category="Society">Cookie Policy</a>
+        <a href="Opinion.html" data-category="Opinion">About Us</a>
+      </div>
+      <div>
+        <b>Help</b>
+        <a href="#about">Site Map</a>
+        <a href="#standards">Advertising</a>
+        <a href="mailto:editor@example.com">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 THE MERIDIAN. INDEPENDENT STUDENT NEWSROOM DEMONSTRATION.</span>
+      <span>Mahesa Arya Wicaksana 1251330008 | © 2026 All Rights Reserved.</span>
+    </div>
+  </footer>
+
+  <dialog class="saved-dialog" id="saved-dialog">
+    <div class="dialog-head">
+      <div><span class="eyebrow">YOUR READING LIST</span><h2>Saved stories</h2></div>
+      <button class="icon-button" id="saved-close" aria-label="Close saved stories">×</button>
+    </div>
+    <div id="saved-list" class="saved-list"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
