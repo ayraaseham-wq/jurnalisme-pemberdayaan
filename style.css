@@ -912,13 +912,17 @@ html.dark #newsletter-form button[type="submit"] {
 
 .empty-state h3 {
   margin: 0;
-  color: var(--ink);
-  font: 700 30px/1.15 var(--serif);
+  color: var(--muted);
+  font: 400 14px/1.5 var(--sans);
 }
 
 .empty-state p {
-  margin: 8px 0 0;
+  margin: 4px 0 0;
   font: 400 14px/1.5 var(--sans);
+}
+
+.dialog-head h2 {
+  margin-top: 1px;
 }
 
 @media (max-width: 600px) {
