@@ -602,19 +602,33 @@ html.dark #newsletter-form button[type="submit"] {
   }
 
   .main-nav {
-    display: none !important;
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 16px;
     justify-content: stretch;
-    max-height: min(65vh, 420px);
+    max-height: 0;
+    opacity: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 8px 16px;
-    border-bottom: 3px double var(--ink);
+    padding: 0 16px;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    transform: translateY(-8px);
+    visibility: hidden;
+    pointer-events: none;
+    transition: max-height 0.3s ease, opacity 0.2s ease, transform 0.3s ease, padding 0.3s ease, border-width 0.3s ease, visibility 0s linear 0.3s;
   }
 
   .main-nav.open {
-    display: grid !important;
+    max-height: min(65vh, 420px);
+    opacity: 1;
+    padding: 8px 16px;
+    border-top-width: 1px;
+    border-bottom: 3px double var(--ink);
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
   }
 
   .main-nav a {
