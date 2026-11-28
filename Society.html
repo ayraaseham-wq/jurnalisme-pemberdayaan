@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The Meridian — independent journalism, context and ideas.">
   <meta name="theme-color" content="#f7f6f2">
+  <script>if(localStorage.getItem('meridian-theme')==='dark'){document.documentElement.classList.add('dark');document.querySelector('meta[name="theme-color"]').content='#000000'}</script>
   <title>The Meridian — Journalism, with perspective</title>
   <link rel="icon" type="image/png" href="Meridian.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,9 +70,11 @@
 
     <form class="search-panel" id="search-form" role="search">
       <label class="sr-only" for="search-input">Search stories</label>
-      <input id="search-input" type="search" placeholder="Search stories, topics and writers…" autocomplete="off">
+      <div class="search-input-wrap">
+        <input id="search-input" type="search" placeholder="Search stories, topics and writers…" autocomplete="off">
+        <button type="button" class="clear-search" id="search-clear" aria-label="Clear search" hidden><span aria-hidden="true"></span></button>
+      </div>
       <button type="submit">Search</button>
-      <button type="button" class="close-search" id="search-close" aria-label="Close search">×</button>
     </form>
   </header>
 

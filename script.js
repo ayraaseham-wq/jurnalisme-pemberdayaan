@@ -37,11 +37,29 @@ const articles = [
  {id:27,category:"National",title:"What Is Empowerment, and Why Does It Matter?",dek:"A public-interest newsroom must ask not only what happened, but whose experience has been left out of the account.",author:"Mahesa Arya",date:"November 6, 2026",read:"3 min read",image:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=85",alt:"People gathered in a community learning space",body:["Newsrooms make choices every day about whose voices lead a story and which details are treated as background. Those choices shape the public's understanding of what matters.","Including people at the margins is not a matter of adding a quote at the end. It means examining how decisions affect different groups, checking who has been consulted and making room for expertise that is often overlooked.","Good journalism does not promise to speak for everyone. It works to listen carefully, verify fairly and explain the consequences of public decisions."]},
  {id:28,category:"National",title:"What Is Empowerment, and Why Does It Matter?",dek:"A public-interest newsroom must ask not only what happened, but whose experience has been left out of the account.",author:"Mahesa Arya",date:"November 6, 2026",read:"3 min read",image:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=85",alt:"People gathered in a community learning space",body:["Newsrooms make choices every day about whose voices lead a story and which details are treated as background. Those choices shape the public's understanding of what matters.","Including people at the margins is not a matter of adding a quote at the end. It means examining how decisions affect different groups, checking who has been consulted and making room for expertise that is often overlooked.","Good journalism does not promise to speak for everyone. It works to listen carefully, verify fairly and explain the consequences of public decisions."]},
  {id:29,category:"National",title:"What Is Empowerment, and Why Does It Matter?",dek:"A public-interest newsroom must ask not only what happened, but whose experience has been left out of the account.",author:"Mahesa Arya",date:"November 6, 2026",read:"3 min read",image:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=85",alt:"People gathered in a community learning space",body:["Newsrooms make choices every day about whose voices lead a story and which details are treated as background. Those choices shape the public's understanding of what matters.","Including people at the margins is not a matter of adding a quote at the end. It means examining how decisions affect different groups, checking who has been consulted and making room for expertise that is often overlooked.","Good journalism does not promise to speak for everyone. It works to listen carefully, verify fairly and explain the consequences of public decisions."]},
- {id:10,category:"Opinion",title:"Can Journalism Do More Than Just Tell Their Stories?",dek:"A public-interest newsroom must ask not only what happened, but whose experience has been left out of the account.",author:"Mahesa Arya",date:"November 6, 2026",read:"3 min read",image:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=85",alt:"People gathered in a community learning space",body:["Newsrooms make choices every day about whose voices lead a story and which details are treated as background. Those choices shape the public's understanding of what matters.","Including people at the margins is not a matter of adding a quote at the end. It means examining how decisions affect different groups, checking who has been consulted and making room for expertise that is often overlooked.","Good journalism does not promise to speak for everyone. It works to listen carefully, verify fairly and explain the consequences of public decisions."]}
+ {id:30,category:"Opinion",title:"Can Journalism Do More Than Just Tell Their Stories?",dek:"A public-interest newsroom must ask not only what happened, but whose experience has been left out of the account.",author:"Mahesa Arya",date:"November 6, 2026",read:"3 min read",image:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=85",alt:"People gathered in a community learning space",body:["Newsrooms make choices every day about whose voices lead a story and which details are treated as background. Those choices shape the public's understanding of what matters.","Including people at the margins is not a matter of adding a quote at the end. It means examining how decisions affect different groups, checking who has been consulted and making room for expertise that is often overlooked.","Good journalism does not promise to speak for everyone. It works to listen carefully, verify fairly and explain the consequences of public decisions."]}
 ];
 
+const newsOrderKey = 'meridian-news-order';
+const previousNewsOrder = localStorage.getItem(newsOrderKey);
+const newsOrder = articles.map((article, index) => ({article, index}));
+for (let i = newsOrder.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [newsOrder[i], newsOrder[j]] = [newsOrder[j], newsOrder[i]];
+}
+if (newsOrder.length > 1 && newsOrder.map(item => item.index).join(',') === previousNewsOrder) {
+  newsOrder.push(newsOrder.shift());
+}
+const headlineKey = 'meridian-main-headline';
+const previousHeadline = localStorage.getItem(headlineKey);
+if (newsOrder.length > 1 && newsOrder[0].article.title === previousHeadline) {
+  const nextHeadline = newsOrder.findIndex(item => item.article.title !== previousHeadline);
+  if (nextHeadline > 0) [newsOrder[0], newsOrder[nextHeadline]] = [newsOrder[nextHeadline], newsOrder[0]];
+}
+localStorage.setItem(headlineKey, newsOrder[0].article.title);
+localStorage.setItem(newsOrderKey, newsOrder.map(item => item.index).join(','));
+
 const app = document.getElementById('app');
-const grid = document.getElementById('news-grid');
 const nav = document.getElementById('main-nav');
 const savedKey = 'meridian-saved';
 let activeCategory = 'All', visibleCount = 6, currentSearch = '';
@@ -67,6 +85,9 @@ const categoryDescriptions = {
  Technology:"Digital life, innovation and the questions technology raises.",Environment:"Climate, conservation and the future of our shared planet.",
  Culture:"Arts, identity, ideas and the people creating culture.",Opinion:"Commentary and perspectives from our contributors."
 };
+const pageName = decodeURIComponent(location.pathname.split('/').pop() || '').replace(/\.html?$/i, '');
+const pageCategory = newsroomCategories.find(category => category.toLowerCase() === pageName.toLowerCase()) || 'All';
+
 function renderCategorySections(){
  const host=document.getElementById('category-sections'); if(!host)return;
  host.innerHTML=newsroomCategories.map(category=>{
@@ -85,10 +106,11 @@ function renderCategorySections(){
 
 function renderHome(){
   document.title = 'The Meridian — Journalism, with perspective';
-  const lead = articles[0];
-  const substory = articles[4];
+  const leadStories = newsOrder.slice(0,5).map(item => item.article);
+  const lead = leadStories[0];
+  const substory = leadStories[1];
   document.getElementById('lead-story').innerHTML = `<div class="lead-copy"><span class="category">${lead.category} · EDITOR'S PICK</span><h1><a href="#article-${lead.id}" data-article="${lead.id}">${lead.title}</a></h1><p class="dek">${lead.dek}</p><div class="byline">${meta(lead)}</div><div class="story-actions"><a class="read-link" href="#article-${lead.id}" data-article="${lead.id}">Read the full story →</a><button class="save-button" data-save="${lead.id}">${saved.includes(lead.id)?'★ Saved':'☆ Save story'}</button></div></div><img class="lead-image" src="${lead.image}" alt="${lead.alt}"><article class="lead-substory"><div class="lead-substory-copy"><span class="category">${substory.category}</span><h2><a href="#article-${substory.id}" data-article="${substory.id}">${substory.title}</a></h2><p class="dek">${substory.dek}</p><div class="card-meta">${meta(substory)}</div><div class="story-actions"><a class="read-link" href="#article-${substory.id}" data-article="${substory.id}">Read the full story →</a><button class="save-button" data-save="${substory.id}">${saved.includes(substory.id)?'★ Saved':'☆ Save story'}</button></div></div><img class="lead-substory-image" src="${substory.image}" alt="${substory.alt}"></article>`;
-  document.getElementById('lead-side').innerHTML = articles.slice(1,4).map(a=>`<article class="side-story"><span class="category">${a.category}</span><h3><a href="#article-${a.id}" data-article="${a.id}">${a.title}</a></h3><p>${a.dek}</p><div class="card-meta">${meta(a)}</div></article>`).join('');
+  document.getElementById('lead-side').innerHTML = leadStories.slice(2).map(a=>`<article class="side-story"><span class="category">${a.category}</span><h3><a href="#article-${a.id}" data-article="${a.id}">${a.title}</a></h3><p>${a.dek}</p><div class="card-meta">${meta(a)}</div></article>`).join('');
   renderFeed();
   renderCategorySections();
   document.getElementById('opinion-list').innerHTML = articles.filter(a=>a.category==='Opinion').map(a=>`<article class="opinion-item"><span class="category">COMMENTARY</span><h3><a href="#article-${a.id}" data-article="${a.id}">${a.title}</a></h3><p>${a.author} · ${a.read}</p></article>`).join('');
@@ -98,9 +120,11 @@ function renderHome(){
   document.getElementById('latest-section').hidden = false;
 }
 function renderFeed(){
-  let filtered = articles.filter(a => (activeCategory==='All'||a.category===activeCategory) && (!currentSearch || `${a.title} ${a.dek} ${a.category} ${a.author}`.toLowerCase().includes(currentSearch)));
+  let filtered = newsOrder.map(item => item.article).filter(a => (activeCategory==='All'||a.category===activeCategory) && (!currentSearch || `${a.title} ${a.dek} ${a.category} ${a.author}`.toLowerCase().includes(currentSearch)));
   document.getElementById('feed-title').textContent = currentSearch ? `Search results for “${currentSearch}”` : activeCategory==='All'?'The latest':activeCategory;
   document.getElementById('feed-count').textContent = `${filtered.length} STORIES`;
+  const grid = document.getElementById('news-grid');
+  if (!grid) return;
   grid.innerHTML = filtered.length ? filtered.slice(0,visibleCount).map(card).join('') : `<div class="empty-state"><h3>No stories found</h3><p>Try another keyword or explore a different section.</p></div>`;
   document.getElementById('load-more').hidden = filtered.length<=visibleCount;
 }
@@ -110,7 +134,7 @@ function renderArticle(id){
   const related=articles.filter(x=>x.id!==a.id && (x.category===a.category||x.category==='Society')).slice(0,3);
   app.innerHTML = `<article class="article-view">
     <div class="article-topline">
-      <a class="back-link" href="#" data-home>← Back to the front page</a>
+      <a class="back-link" href="index.html" data-home>← Back to the front page</a>
       <span class="category">${escapeHTML(a.category)} / THE MERIDIAN</span>
     </div>
     <h1>${escapeHTML(a.title)}</h1><p class="article-dek">${escapeHTML(a.dek)}</p>
@@ -125,33 +149,77 @@ function renderArticle(id){
   document.getElementById('share-story')?.addEventListener('click',()=>{if(navigator.share) navigator.share({title:a.title,url:location.href}).catch(()=>{});else copyCurrentUrl()});
   document.getElementById('copy-link')?.addEventListener('click',copyCurrentUrl);
 }
-function goHome(){app.innerHTML=homeMarkup;renderHome();window.scrollTo({top:0,behavior:'smooth'})}
+function goHome(){activeCategory=pageCategory;currentSearch='';visibleCount=6;app.innerHTML=homeMarkup;renderHome();window.scrollTo({top:0,behavior:'smooth'})}
 const homeMarkup = app.innerHTML;
 function updateSaved(){localStorage.setItem(savedKey,JSON.stringify(saved));document.getElementById('saved-count').textContent=saved.length}
 function toggleSaved(id){id=Number(id);saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];updateSaved();document.querySelectorAll(`[data-save="${id}"]`).forEach(b=>b.textContent=saved.includes(id)?'★ Saved':'☆ Save');showToast(saved.includes(id)?'Added to your reading list':'Removed from your reading list')}
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),2200)}
 function copyCurrentUrl(){if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>showToast('Link copied')).catch(()=>showToast('Unable to copy link'))}else showToast('Copy is not supported in this browser')}
-function openSaved(){const dialog=document.getElementById('saved-dialog'),list=document.getElementById('saved-list');list.innerHTML=saved.length?saved.map(id=>{const a=byId(id);return a?`<div class="saved-entry"><div><span class="category">${a.category}</span><h3><a href="#article-${a.id}" data-article="${a.id}">${a.title}</a></h3><span class="card-meta">${a.author} · ${a.read}</span></div><button data-save="${a.id}">Remove</button></div>`:''}).join(''):'<p class="empty-state">Your reading list is empty. Save a story to return to it later.</p>';dialog.showModal()}
-function setCategory(cat){activeCategory=cat;currentSearch='';visibleCount=6;document.querySelectorAll('[data-category]').forEach(a=>a.classList.toggle('active',a.dataset.category===cat));if(!document.getElementById('news-grid'))goHome();renderFeed();document.getElementById('latest-section').scrollIntoView({behavior:'smooth'})}
+function openSaved(){
+ const dialog=document.getElementById('saved-dialog'),list=document.getElementById('saved-list');
+ list.innerHTML=saved.length?saved.map(id=>{const a=byId(id);return a?`<div class="saved-entry"><div><span class="category">${a.category}</span><h3><a href="#article-${a.id}" data-article="${a.id}">${a.title}</a></h3><span class="card-meta">${a.author} · ${a.read}</span></div><button data-save="${a.id}">Remove</button></div>`:''}).join(''):'<p class="empty-state">Your reading list is empty. Save a story to return to it later.</p>';
+ dialog.classList.remove('closing');
+ if(dialog.open){dialog.classList.add('visible');return}
+ dialog.showModal();
+ requestAnimationFrame(()=>{if(dialog.open&&!dialog.classList.contains('closing'))dialog.classList.add('visible')});
+}
+function closeSaved(){
+ const dialog=document.getElementById('saved-dialog');
+ if(!dialog.open||dialog.classList.contains('closing'))return;
+ dialog.classList.remove('visible');
+ dialog.classList.add('closing');
+ const finishClose=()=>{
+  if(!dialog.classList.contains('closing'))return;
+  dialog.close();
+  dialog.classList.remove('closing');
+ };
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)finishClose();
+ else window.setTimeout(finishClose,260);
+}
+function closeSearch(){
+ document.getElementById('search-form').classList.remove('open');
+ document.getElementById('search-toggle').setAttribute('aria-expanded','false');
+ document.getElementById('search-toggle').focus();
+}
+function setCategory(cat){location.href=`${cat}.html`}
 
 document.addEventListener('click',e=>{
  const articleLink=e.target.closest('[data-article]'); if(articleLink){e.preventDefault();renderArticle(articleLink.dataset.article);return}
  const save=e.target.closest('[data-save]');if(save){e.preventDefault();toggleSaved(save.dataset.save);if(document.getElementById('saved-dialog').open)openSaved();return}
- const category=e.target.closest('[data-category]');if(category){e.preventDefault();if(!document.getElementById('news-grid'))goHome();setCategory(category.dataset.category);return}
+ const category=e.target.closest('[data-category]');if(category){if(category.getAttribute('href')==='#'){e.preventDefault();setCategory(category.dataset.category)}return}
  const sectionButton=e.target.closest('[data-open-category]');
  if(sectionButton){e.preventDefault();setCategory(sectionButton.dataset.openCategory);return}
- if(e.target.closest('[data-home]')){e.preventDefault();goHome();document.querySelectorAll('[data-category]').forEach(a=>a.classList.toggle('active',a.dataset.category==='All'))}
+ if(e.target.closest('[data-home]')&&pageCategory==='All'){e.preventDefault();goHome();document.querySelectorAll('[data-category]').forEach(a=>a.classList.toggle('active',a.dataset.category==='All'))}
 });
-document.getElementById('search-toggle').addEventListener('click',()=>{document.getElementById('search-form').classList.toggle('open');document.getElementById('search-input').focus()});
-document.getElementById('search-close').addEventListener('click',()=>document.getElementById('search-form').classList.remove('open'));
-document.getElementById('search-form').addEventListener('submit',e=>{e.preventDefault();if(!document.getElementById('news-grid'))goHome();currentSearch=document.getElementById('search-input').value.trim().toLowerCase();activeCategory='All';visibleCount=20;renderFeed();document.getElementById('latest-section').scrollIntoView({behavior:'smooth'});document.getElementById('search-form').classList.remove('open')});
-document.getElementById('search-input').addEventListener('input',e=>{if(!document.getElementById('news-grid'))goHome();const q=e.target.value.trim().toLowerCase();currentSearch=q.length>=2?q:'';activeCategory='All';visibleCount=20;renderFeed()});
+const searchToggle=document.getElementById('search-toggle');
+searchToggle.setAttribute('aria-expanded','false');
+searchToggle.setAttribute('aria-controls','search-form');
+searchToggle.addEventListener('click',e=>{
+ const open=document.getElementById('search-form').classList.toggle('open');
+ e.currentTarget.setAttribute('aria-expanded',String(open));
+ if(open)document.getElementById('search-input').focus();
+});
+const searchInput=document.getElementById('search-input');
+const searchClear=document.getElementById('search-clear');
+document.getElementById('search-form').addEventListener('submit',e=>{e.preventDefault();if(!document.getElementById('news-grid'))goHome();currentSearch=document.getElementById('search-input').value.trim().toLowerCase();activeCategory='All';visibleCount=20;renderFeed();document.getElementById('latest-section').scrollIntoView({behavior:'smooth'});closeSearch()});
+searchInput.addEventListener('input',e=>{searchClear.hidden=!e.target.value;if(!document.getElementById('news-grid'))goHome();const q=e.target.value.trim().toLowerCase();currentSearch=q.length>=2?q:'';activeCategory='All';visibleCount=20;renderFeed()});
+searchClear.addEventListener('click',()=>{searchInput.value='';searchInput.dispatchEvent(new Event('input',{bubbles:true}));searchInput.focus()});
 document.getElementById('load-more').addEventListener('click',()=>{visibleCount+=3;renderFeed()});
 document.getElementById('jump-latest').addEventListener('click',()=>document.getElementById('latest-section').scrollIntoView({behavior:'smooth'}));
-document.getElementById('theme-toggle').addEventListener('click',()=>{document.body.classList.toggle('dark');localStorage.setItem('meridian-theme',document.body.classList.contains('dark')?'dark':'light')});
+document.getElementById('theme-toggle').addEventListener('click',()=>{
+  const dark = !document.body.classList.contains('dark');
+  document.body.classList.toggle('dark',dark);
+  document.documentElement.classList.toggle('dark',dark);
+  localStorage.setItem('meridian-theme',dark?'dark':'light');
+  document.querySelector('meta[name="theme-color"]').content=dark?'#000000':'#f7f6f2';
+});
 document.getElementById('menu-toggle').addEventListener('click',e=>{const open=nav.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(open));e.currentTarget.setAttribute('aria-label',open?'Close navigation':'Open navigation')});
-document.getElementById('bookmarks-open').addEventListener('click',openSaved);
-document.getElementById('saved-close').addEventListener('click',()=>document.getElementById('saved-dialog').close());
+document.getElementById('bookmarks-open').addEventListener('click',()=>{
+ if(document.getElementById('saved-dialog').open)closeSaved();
+ else openSaved();
+});
+document.getElementById('saved-close').addEventListener('click',closeSaved);
+document.getElementById('saved-dialog').addEventListener('cancel',e=>{e.preventDefault();closeSaved()});
 document.getElementById('today-date').textContent = new Intl.DateTimeFormat('en-US', {
   weekday: 'long',
   month: 'long',
@@ -159,9 +227,21 @@ document.getElementById('today-date').textContent = new Intl.DateTimeFormat('en-
   year: 'numeric'
 }).format(new Date());
 
-if (localStorage.getItem('meridian-theme') === 'dark') document.body.classList.add('dark');
+const darkTheme = localStorage.getItem('meridian-theme') === 'dark';
+document.documentElement.classList.toggle('dark',darkTheme);
+document.body.classList.toggle('dark',darkTheme);
 updateSaved();
+activeCategory = pageCategory;
 renderHome();
+if (pageCategory !== 'All') {
+  document.getElementById('lead-layout').hidden = true;
+  document.getElementById('opinion-band').hidden = true;
+  document.querySelector('.breaking-strip').hidden = true;
+  document.title = `${pageCategory} — The Meridian`;
+}
+document.querySelectorAll('.main-nav a').forEach(link => {
+  link.classList.toggle('active', link.pathname.toLowerCase() === location.pathname.toLowerCase());
+});
 
 // Sync TradingView Ticker Theme with body.dark
 const tvTicker = document.getElementById('tv-ticker');
