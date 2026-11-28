@@ -912,8 +912,17 @@ html.dark #newsletter-form button[type="submit"] {
 
 .empty-state h3 {
   margin: 0;
+  color: var(--ink);
+  font: 700 30px/1.15 var(--serif);
 }
 
 .empty-state p {
   margin: 8px 0 0;
+  font: 400 14px/1.5 var(--sans);
+}
+
+@media (max-width: 600px) {
+  .main-nav.open {
+    border-bottom: 1px solid var(--ink);
+  }
 }
