@@ -149,7 +149,7 @@ document.getElementById('search-input').addEventListener('input',e=>{if(!documen
 document.getElementById('load-more').addEventListener('click',()=>{visibleCount+=3;renderFeed()});
 document.getElementById('jump-latest').addEventListener('click',()=>document.getElementById('latest-section').scrollIntoView({behavior:'smooth'}));
 document.getElementById('theme-toggle').addEventListener('click',()=>{document.body.classList.toggle('dark');localStorage.setItem('meridian-theme',document.body.classList.contains('dark')?'dark':'light')});
-document.getElementById('menu-toggle').addEventListener('click',e=>{const open=nav.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(open))});
+document.getElementById('menu-toggle').addEventListener('click',e=>{const open=nav.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(open));e.currentTarget.setAttribute('aria-label',open?'Close navigation':'Open navigation')});
 document.getElementById('bookmarks-open').addEventListener('click',openSaved);
 document.getElementById('saved-close').addEventListener('click',()=>document.getElementById('saved-dialog').close());
 document.getElementById('today-date').textContent = new Intl.DateTimeFormat('en-US', {
