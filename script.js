@@ -152,12 +152,12 @@ function renderArticle(id){
 function goHome(){activeCategory=pageCategory;currentSearch='';visibleCount=6;app.innerHTML=homeMarkup;renderHome();window.scrollTo({top:0,behavior:'smooth'})}
 const homeMarkup = app.innerHTML;
 function updateSaved(){localStorage.setItem(savedKey,JSON.stringify(saved));document.getElementById('saved-count').textContent=saved.length}
-function toggleSaved(id){id=Number(id);saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];updateSaved();document.querySelectorAll(`[data-save="${id}"]`).forEach(b=>b.textContent=saved.includes(id)?'★ Saved':'☆ Save');showToast(saved.includes(id)?'Added to your reading list':'Removed from your reading list')}
-function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),2200)}
+function toggleSaved(id){id=Number(id);saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];updateSaved();document.querySelectorAll(`[data-save="${id}"]`).forEach(b=>b.textContent=saved.includes(id)?'★ Saved':'☆ Save');showToast(saved.includes(id)?'Added to your reading list':'Removed from your reading list',3000)}
+function showToast(msg,duration=2200){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),duration)}
 function copyCurrentUrl(){if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>showToast('Link copied')).catch(()=>showToast('Unable to copy link'))}else showToast('Copy is not supported in this browser')}
 function openSaved(){
  const dialog=document.getElementById('saved-dialog'),list=document.getElementById('saved-list');
- list.innerHTML=saved.length?saved.map(id=>{const a=byId(id);return a?`<div class="saved-entry"><div><span class="category">${a.category}</span><h3><a href="#article-${a.id}" data-article="${a.id}">${a.title}</a></h3><span class="card-meta">${a.author} · ${a.read}</span></div><button data-save="${a.id}">Remove</button></div>`:''}).join(''):'<p class="empty-state">Your reading list is empty. Save a story to return to it later.</p>';
+ list.innerHTML=saved.length?saved.map(id=>{const a=byId(id);return a?`<div class="saved-entry"><div><span class="category">${a.category}</span><h3><a href="#article-${a.id}" data-article="${a.id}">${a.title}</a></h3><span class="card-meta">${a.author} · ${a.read}</span></div><button data-save="${a.id}">Remove</button></div>`:''}).join(''):'<div class="empty-state"><h3>Your Reading list is empty</h3><p>Save a story to return to it later</p></div>';
  dialog.classList.remove('closing');
  if(dialog.open){dialog.classList.add('visible');return}
  dialog.showModal();
