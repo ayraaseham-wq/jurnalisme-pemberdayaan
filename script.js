@@ -220,6 +220,26 @@ document.getElementById('bookmarks-open').addEventListener('click',()=>{
 });
 document.getElementById('saved-close').addEventListener('click',closeSaved);
 document.getElementById('saved-dialog').addEventListener('cancel',e=>{e.preventDefault();closeSaved()});
+const mastheadGreeting = document.querySelector('.masthead-greeting h1');
+const wibClock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Jakarta',
+  hour: '2-digit',
+  hourCycle: 'h23'
+});
+const updateMastheadGreeting = () => {
+  const hour = Number(wibClock.format(new Date()));
+  const greeting = hour < 12
+    ? 'Good Morning'
+    : hour < 18
+      ? 'Good Afternoon'
+      : hour < 22
+        ? 'Good Evening'
+        : 'Good Night';
+  mastheadGreeting.textContent = `${greeting} Indonesia!`;
+};
+updateMastheadGreeting();
+setInterval(updateMastheadGreeting, 60_000);
+
 document.getElementById('today-date').textContent = new Intl.DateTimeFormat('en-US', {
   weekday: 'long',
   month: 'long',
